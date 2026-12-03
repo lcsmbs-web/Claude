@@ -89,7 +89,7 @@ Conferir: `pdftoppm -r 40 -png Mapas_Mentais_*.pdf chk` + `montage chk-*.png -ti
 ## Livro que já está no Mindomo (só juntar no PDF)
 Quando Luiz pedir "junta / converte os mapas do livro X do Mindomo num PDF":
 1. Carregar `mcp__Mindomo__search_diagrams` e `mcp__Mindomo__read_diagram`. Achar os mapas pelo título (`search_diagrams {query: "<palavra do título>"}`; ou `list_diagrams` e filtrar por nome — a saída é grande, filtrar com `jq` no arquivo salvo).
-2. `read_diagram` de cada um (em paralelo). Salvar cada resposta JSON em `$W/mindomo/NN.json` (se a ferramenta já salvou a saída num arquivo, usar esse arquivo direto).
+2. `read_diagram` de cada um (em paralelo). Salvar cada resposta JSON em `$W/mindomo/` sem redigitar: no Claude Code, `python3 -I $SK/extract_transcript.py ~/.claude/projects/<projeto>/<sessão>.jsonl $W/mindomo` extrai todas as respostas do registro da sessão (apagar depois as de outros livros); se a ferramenta salvou a saída num arquivo, usar esse arquivo direto.
 3. `python3 $SK/from_mindomo.py $W $W/mindomo/*.json` → monta/atualiza `livro.json` (separa o emoji do título, deduz o grupo `Cap. N`, ordena: visão geral → capítulos → resto; mesmo título = substitui).
 4. Completar `livro.json → livro` (título, autor, emoji, capa) e conferir a ordem dos mapas; depois passo 4 e 5 acima.
 
